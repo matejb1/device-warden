@@ -1,0 +1,31 @@
+<div class="p-3">
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">IP</th>
+        <th scope="col">Hostname</th>
+        <th scope="col">Type</th>
+        <th scope="col">OS</th>
+        <th scope="col">Edit|Delete</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of this.deviceList | async; track item.id) {
+        <tr>
+          <td>{{ item.id }}</td>
+          <td>{{ item.ip }}</td>
+          <td>{{ item.hostname }}</td>
+          <td>{{ item.idDeviceType }}</td>
+          <td>{{ item.idOs }}</td>
+          <td>
+            <a routerLink="/edit-device/{{ item.id }}"><button>Edit</button></a>
+            |
+            <button (click)="deleteDeviceComponent(item.id)">Delete</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  <a routerLink="/add-device" class="btn btn-primary">Add device</a>
+</div>

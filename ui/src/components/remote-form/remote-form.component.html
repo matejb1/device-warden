@@ -1,0 +1,31 @@
+<form [formGroup]="remoteProtocolFormGroup">
+  <div formArrayName="remoteProtocolDataList">
+    @for (control of getDataRemoteProtocolListFormData().controls; let i = $index; track control) {
+      <fieldset [formGroupName]="i">
+        <input type="hidden" formControlName="id" />
+        <label for="remote-protocol-select{{ i }}">Select remote protocol:</label>
+        <select id="remote-protocol-select{{ i }}" required formControlName="idRemoteProtocol">
+          @for (item of this.remoteProtocolList; track item.id) {
+            <option value="{{ item.id }}">{{ item.name }}</option>
+          }
+        </select>
+        <br />
+        <label for="username{{ i }}">Enter username:</label>
+        <input type="text" id="username{{ i }}" formControlName="username" />
+        <br />
+        <label for="password{{ i }}">Enter password:</label>
+        <input type="password" id="password{{ i }}" formControlName="password" />
+        <br />
+        <label for="rpPassCB{{ i }}">Show password:</label>
+        <input type="checkbox" id="rpPassCB{{ i }}" (click)="showPassword('password' + i)" />
+        <button (click)="deleteRemoteCredential(i)">Delete</button>
+        @if (isEditComponent) {
+          <button id="download{{ i }}" (click)="downloadShortcut(i)">Download shortcut</button>
+        }
+      </fieldset>
+    }
+    <br />
+    <button (click)="addRemoteCredential()">Add remote credentials</button>
+    <button (click)="onSubmit()" value="Submit" [disabled]="!isRemoteProtocolCredentialFormValid()">Submit</button>
+  </div>
+</form>

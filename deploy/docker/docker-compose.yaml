@@ -1,0 +1,51 @@
+version: '3.3'
+services:
+    postgres:
+        container_name: postgres
+        image: postgres:17.2-alpine3.21
+        volumes:
+            - /home/<user>/postgresql_data/:/var/lib/postgresql/data
+            - /home/<user>/device-warden/srv/Database:/SQL
+        environment:
+            - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+        restart: always
+    keycloak:
+        container_name: keycloak
+        image: quay.io/keycloak/keycloak:26.1.2
+        command: start-dev
+        restart: always
+        ports:
+            - 8080:8080
+        volumes:
+            - /home/<user>/keycloak:/opt/keycloak/data
+        environment:
+            - KEYCLOAK_ADMIN=admin
+            - KEYCLOAK_ADMIN_PASSWORD=admin
+    device-warden-srv:
+        container_name: device-warden-srv
+        image: device-warden-srv
+        restart: always
+        depends_on:
+            - postgres
+        ports:
+            - 5000:8080
+        environment:
+            - ConnectionStrings:DB_CONNECTION=${DB_CONNECTION}
+            - KEYCLOAK:METADATA_ADDRESS=${METADATA_ADDRESS}
+            - KEYCLOAK:VALID_ISSUER=${VALID_ISSUER}
+            - KEYCLOAK:AUDIENCE=${AUDIENCE}
+            - KEYCLOAK:DOCKER_RELAM_URL=${DOCKER_RELAM_URL}
+            - CERTIFICATES:PRIVATE_KEY=${PRIVATE_KEY}
+            - CERTIFICATES:PUBLIC_KEY=${PUBLIC_KEY}
+        volumes:
+            - /home/<user>/certs/private.pem:/home/private.pem
+            - /home/<user>/certs/public.pem:/home/public.pem
+    device-warden-ui:
+        container_name: device-warden-ui
+        image: device-warden-ui
+        restart: always
+        ports:
+            - 4200:80
+        environment:
+            - API_URL=${API_URL}
+            - KEYCLOAK_LOGIN_URL=${KEYCLOAK_LOGIN_URL}

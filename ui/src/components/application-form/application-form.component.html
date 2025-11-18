@@ -1,0 +1,40 @@
+<form [formGroup]="applicationsFormGroup">
+  <div formArrayName="applicationsDataList">
+    @for (control of getApplicationListFormData().controls; let i = $index; track control) {
+      <fieldset [formGroupName]="i">
+        <input type="hidden" formControlName="id" />
+        <label for="application-type-select{{ i }}">Select application type:</label>
+        <select id="application-type-select{{ i }}" required formControlName="idApplicationType">
+          @for (item of this.applicationTypeList; track item.id) {
+            <option value="{{ item.id }}">{{ item.name }}</option>
+          }
+        </select>
+        <br />
+        <label for="name{{ i }}">Enter app name:</label>
+        <input type="text" id="name{{ i }}" maxlength="64" formControlName="name" />
+        <br />
+        @if (control.value.idApplicationType == '2' || control.value.idApplicationType == '3') {
+          <label for="url{{ i }}">Enter app url:</label>
+          <input type="text" id="url{{ i }}" maxlength="256" formControlName="url" />
+          @if (control.value.url) {
+            <a href="{{ control.value.url }}"><button>GO</button></a>
+          }
+          <br />
+        }
+        <label for="username{{ i }}">Enter username:</label>
+        <input type="text" id="username{{ i }}" maxlength="64" formControlName="username" />
+        <br />
+        <label for="password{{ i }}">Enter password:</label>
+        <input type="password" id="password{{ i }}" maxlength="64" formControlName="password" />
+        <br />
+        <label for="appPassCB{{ i }}">Show password:</label>
+        <input type="checkbox" id="appPassCB{{ i }}" (click)="showPassword('password' + i)" />
+        <br />
+        <button (click)="deleteApplicaitonCredential(i)">Delete</button>
+      </fieldset>
+    }
+    <br />
+    <button (click)="addApplicationCredential()">Add application credentials</button>
+    <button (click)="onSubmit()" value="Submit" [disabled]="!isApplicationsCredentialFormValid()">Submit</button>
+  </div>
+</form>

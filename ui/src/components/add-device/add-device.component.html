@@ -1,0 +1,107 @@
+<div class="p-3 row g-3 align-items-center">
+  <form [formGroup]="addDevForm" (ngSubmit)="onSubmit()">
+    @if (isEditComponent) {
+      <div>
+        <a routerLink="/remote-access/{{ idDevice }}" class="link-info">Remote access</a>
+        <a routerLink="/applications/{{ idDevice }}" class="link-info ms-3">Applications</a>
+      </div>
+    }
+    <fieldset>
+      <div class="col-auto">
+        <label for="hostname" class="col-form-label">Enter hostname:</label>
+        <input
+          type="text"
+          name="hostname"
+          id="hostname"
+          maxlength="128"
+          placeholder="Basement PC"
+          required
+          class="col-form-control ms-3"
+          formControlName="hostname"
+          [value]="device?.hostname"
+        />
+      </div>
+      <div class="col-auto">
+        <label for="ip" class="col-form-label">Enter ip:</label>
+        <input
+          type="text"
+          name="ip"
+          id="ip"
+          maxlength="15"
+          placeholder="192.168.x.y"
+          required
+          class="ms-3 col-form-control"
+          formControlName="ip"
+          [value]="device?.ip"
+        />
+      </div>
+
+      <div class="col-auto">
+        <label for="is_serial" class="col-form-label">Is device serial:</label>
+        <input
+          type="checkbox"
+          name="is_serial"
+          id="is_serial"
+          required
+          class="col-form-check-input ms-3"
+          formControlName="is_serial"
+          [value]="device?.is_serial"
+        />
+      </div>
+
+      <div class="col-auto">
+        <label for="description" class="col-form-label">Description: </label>
+        <br />
+        <textarea
+          id="description"
+          maxlength="512"
+          cols="60"
+          rows="10"
+          placeholder="Enter description of your device:"
+          class="col-form-control"
+          formControlName="description"
+          [value]="device?.description"
+        ></textarea>
+      </div>
+
+      <div class="col-auto">
+        <label for="specs" class="col-form-label">Specifications: </label>
+        <br />
+        <textarea
+          id="specs"
+          maxlength="512"
+          cols="60"
+          rows="10"
+          placeholder="Enter specifications of your device: CPU, RAM, GPU, storage..."
+          class="col-form-control"
+          formControlName="specification"
+          [value]="device?.specification"
+        ></textarea>
+      </div>
+      <br />
+
+      <div class="col-auto">
+        <label for="device-type-select" class="col-form-label">Select device type:</label>
+        <select id="device-type-select" formControlName="idDeviceType" class="col-form-select ms-3">
+          @for (item of this.deviceTypeList | async; track item.id) {
+            <option value="{{ item.id }}">{{ item.name }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="col-auto">
+        <label for="os-select" class="col-form-label">Select operating system:</label>
+        <select id="os-select" formControlName="idOs" class="col-form-select ms-3" required>
+          @for (item of this.osList | async; track item.id) {
+            <option value="{{ item.id }}">{{ item.name }}</option>
+          }
+        </select>
+      </div>
+    </fieldset>
+
+    <div class="m-md-2">
+      <input type="submit" value="Submit" [disabled]="!isAddDeviceFormValid()" class="btn btn-success ms-0" />
+      <input type="reset" value="Reset" class="btn btn-danger ms-3" />
+    </div>
+  </form>
+</div>

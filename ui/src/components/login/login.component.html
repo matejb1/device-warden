@@ -1,0 +1,14 @@
+<div class="p-3">
+  <h1 class="text-light">Login</h1>
+  <hr />
+  <p class="text-light">Please enter login credentials:</p>
+  <form [formGroup]="checkoutForm" id="form-login" (ngSubmit)="onSubmit()">
+    <label for="username-field" class="form-label">Username: </label>
+    <input type="text" placeholder="Enter username" id="username-field" maxlength="16" required formControlName="username" class="form-control" />
+    <br />
+    <label for="password-field" class="form-label">Password: </label>
+    <input type="password" placeholder="Enter password" id="password-field" maxlength="16" required formControlName="password" class="form-control" />
+    <br />
+    <input type="submit" value="Login" class="btn btn-warning" />
+  </form>
+</div>

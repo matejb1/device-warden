@@ -1,0 +1,6 @@
+{
+  "API_URL": "http://localhost:5000/api",
+  "KEYCLOAK_BASE_URL": "http://localhost:8080",
+  "KEYCLOAK_LOGIN_URL": "http://localhost:8080/realms/vs/protocol/openid-connect/token",
+  "KEYCLOAK_CLIENT_ID": "device-warden"
+}
